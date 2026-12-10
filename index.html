@@ -8,9 +8,9 @@
         content="Sites profissionais para empresas que querem vender com clareza, confiança e presença digital sólida.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=9">
     <title>M² Web | Sites com presença e venda real</title>
 </head>
 
@@ -20,6 +20,7 @@
             <a href="#inicio" class="logo"><span>M²</span> Web</a>
 
             <nav class="menu" aria-label="Menu principal">
+                <span class="menu-glass" aria-hidden="true"></span>
                 <a href="#sobre">Sobre</a>
                 <a href="#servicos">Serviços</a>
                 <a href="#portfolio">Projetos</a>
@@ -36,7 +37,7 @@
             <div class="container hero-grid">
                 <div class="hero-copy">
                     <span class="badge">Design • estratégia • desenvolvimento</span>
-                    <h1>Sites que deixam sua empresa parecer mais profissional e confiável.</h1>
+                    <h1><span>Sites</span> que deixam sua empresa parecer mais profissional e confiável.</h1>
                     <p>
                         Crio páginas e sites para negócios que precisam vender melhor, transmitir confiança e ter uma
                         presença digital clara no mercado.
@@ -277,7 +278,7 @@
                 <h3>Contato</h3>
                 <ul>
                     <li>(11) 92565-2900</li>
-                    <li></li>miguel.car.albuquerque@gmail.com
+                        <li>miguel.car.albuquerque@gmail.com</li>
                     <li>Segunda a sexta</li>
                 </ul>
             </div>
@@ -297,6 +298,40 @@
             <p>© 2026 M² Web Design</p>
         </div>
     </footer>
+
+    <script>
+        const menu = document.querySelector(".menu");
+
+        if (menu) {
+            let activeLink;
+
+            const moveGlass = (link) => {
+                const menuBounds = menu.getBoundingClientRect();
+                const linkBounds = link.getBoundingClientRect();
+
+                activeLink = link;
+                menu.style.setProperty("--glass-x", `${linkBounds.left - menuBounds.left}px`);
+                menu.style.setProperty("--glass-width", `${linkBounds.width}px`);
+                menu.classList.add("has-active-link");
+            };
+
+            const firstLink = menu.querySelector("a");
+            if (firstLink) moveGlass(firstLink);
+
+            menu.addEventListener("pointerover", (event) => {
+                const link = event.target.closest("a");
+                if (link && menu.contains(link)) moveGlass(link);
+            });
+
+            menu.addEventListener("focusin", (event) => {
+                if (event.target instanceof HTMLAnchorElement) moveGlass(event.target);
+            });
+
+            window.addEventListener("resize", () => {
+                if (activeLink) moveGlass(activeLink);
+            });
+        }
+    </script>
 </body>
 
 </html>
